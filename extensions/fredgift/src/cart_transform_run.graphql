@@ -1,0 +1,41 @@
+query RunInput {
+  presentmentCurrencyRate
+  cart {
+    lines {
+      id
+      quantity
+      cost {
+        amountPerQuantity {
+          amount
+          currencyCode
+        }
+      }
+      # Attribute that signals whether gift wrap is requested
+      giftWrapAdded: attribute(key: "Gift Wrap Added") {
+        value
+      }
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          id
+          title
+          product {
+            # Your JSON metafield for cost
+            giftWrapCost: metafield(namespace: "gift-wrap", key: "cost") {
+              type
+              value
+            }
+            # Your variant reference metafield
+            giftWrapVariantRef: metafield(
+              namespace: "gift_wrap"
+              key: "variant"
+            ) {
+              type
+              value
+            }
+          }
+        }
+      }
+    }
+  }
+}
